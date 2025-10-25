@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minyak Jelantah</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <nav>
+      <h1>Minyak Jelantah</h1>
+      <ul>
+        <li><a href="#pengertian">Beranda</a></li>
+        <li><a href="#media">Galeri</a></li>
+        <li><a href="#artikel">Artikel</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#anggota">Tim</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <img id="modeToggle" src="https://qu.ax/KEmMv.png" alt="Toggle Mode" />
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Pengertian Section -->
+    <section id="pengertian">
+  <div class="pengertian-wrapper">
+    <div class="pengertian-text">
+      <h1>Solusi Daur Ulang Minyak Jelantah</h1>
+      <h2>Bersih, Aman, & Bernilai</h2>
+      <p>
+            kami mengumpulkan dan mengolah minyak jelantah menjadi produk yang berguna - untuk biodiesel, lilin, sabun, pelumas industri dan potensi sosial
+          </p>
+      <a href="#layanan" class="btn-layanan">Lihat Layanan</a>
+    </div>
+    <div class="pengertian-image">
+      <img src="https://qu.ax/ZhUKd.png" alt="Animasi masyarakat daur ulang minyak jelantah" />
+    </div>
+  </div>
+</section>
+
+<!-- Media Edukasi Section -->
+<section id="media">
+  <h2>Galeri Edukasi</h2>
+  <div class="media-slider">
+    <button class="slide-btn prev">&#10094;</button>
+    <div class="media-container" id="mediaContainer">
+      <!-- Slide card akan dimasukkan lewat JavaScript -->
+    </div>
+    <button class="slide-btn next">&#10095;</button>
+  </div>
+</section>
+
+    <!-- Artikel Section -->
+    <section id="artikel">
+      <h2>Artikel Terkait</h2>
+      <div class="card-container" id="cardContainer">
+        <!-- Kartu artikel akan dimasukkan lewat JavaScript -->
+      </div>
+    </section>
+
+    <section id="layanan">
+  <h2>Layanan</h2>
+  <div class="card-container">
+    <div class="card">
+      <h3>Pengumpulan</h3>
+      <p>Minyak jelantah dikumpulkan dari rumah tangga, restoran, dan industri makanan melalui sistem pengumpulan yang aman dan terkoordinasi.</p>
+    </div>
+    <div class="card">
+      <h3>Pengolahan</h3>
+      <p>Minyak disaring dan diproses menggunakan teknologi ramah lingkungan untuk menghilangkan kontaminan dan mengubahnya menjadi bahan baku baru.</p>
+    </div>
+    <div class="card">
+      <h3>Produk</h3>
+      <p>Hasil pengolahan digunakan untuk membuat biodiesel, sabun, lilin, dan pelumas industri yang bernilai ekonomi dan ramah lingkungan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Tentang Minyak Jelantah Section -->
+<section id="tentang">
+  <h2>Tentang</h2>
+  <div class="card-container">
+    <div class="card">
+      <!-- <h3>Apa Itu Minyak Jelantah?</h3> -->
+      <p>
+        Kami berkomitmen membuat sampah minyak rumah tangga menjadi nilai - mengurangi pencemaran dan menciptakan ekonomi sirkular
+      </p>
+      <li>Pengumpulan aman</li>
+      <li>Pengolahan bersih</li>
+      <li>Produk bernilai (sabun, lilin, pelumas industri, dll)</li>
+    </div>
+
+  </div>
+</section>
+<section id="anggota">
+  <h2>Tim Kami</h2>
+  <div class="anggota-slider">
+    <div class="anggota-track" id="anggotaContainer">
+      <!-- Card anggota akan dimasukkan lewat JavaScript -->
+    </div>
+  </div>
+</section>
+
+
+<!-- Form & Informasi Kontak -->
+<section id="kontak">
+  <h2>Kontak Kami</h2>
+  <div class="card contact-wrapper">
+    <div class="contact-info">
+      <h3>Hubungi Kami</h3>
+      <p>Untuk penjemputan atau kerja sama, silakan hubungi kami:</p>
+      <p><strong>Email:</strong> info@minyakjelantah.id</p>
+      <p><strong>Telepon:</strong> +62 812-8888-1111</p>
+      <p><strong>Alamat:</strong> Jakarta, Indonesia</p>
+
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><img src="https://qu.ax/mxWDX.png" alt="Facebook" /></a>
+        <a href="https://instagram.com" target="_blank"><img src="https://qu.ax/xpYRi.png" alt="Instagram" /></a>
+        <a href="https://twitter.com" target="_blank"><img src="https://qu.ax/pMPxQ.png" alt="Twitter" /></a>
+        <a href="mailto:info@minyakjelantah.id"><img src="https://qu.ax/EhkYu.png" alt="Email" /></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Kirim Pesan</h3>
+      <form id="contactForm">
+        <input type="text" id="nama" name="nama" placeholder="Nama" required />
+        <input type="email" id="email" name="email" placeholder="Email" required />
+        <textarea id="pesan" name="pesan" rows="4" placeholder="Pesan Anda..." required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Modal Pop-up -->
+  <div id="popupModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <img id="modalImage" src="" alt="" />
+      <pre id="modalContent"></pre>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="kontak">
+    <p>&copy; 2025 Minyak Jelantah | Edukasi & Solusi</p>
+    <!-- Floating Custom Color Button & Panel -->
+<div id="colorPickerFloating">
+  <div id="colorButton"><i class="fa-solid fa-palette"></i></div>
+  <div id="colorPanel" class="hidden">
+    <h4>Ubah Warna Tema</h4>
+    <input type="color" id="navColor" value="#006400" title="Warna Navigasi" />
+    <input type="color" id="cardColor" value="#f5f5f5" title="Warna Card" />
+    <input type="color" id="textColor" value="#333333" title="Warna Teks" />
+    <div class="color-actions">
+      <button id="applyColor">Terapkan</button>
+      <button id="resetColor">Reset</button>
+    </div>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
