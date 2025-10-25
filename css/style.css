@@ -1,0 +1,794 @@
+:root {
+  --primary-color: #006400;
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --nav-color: #006400;
+  --card-bg: #f5f5f5;
+  --card-hover: #e0ffe0;
+}
+
+body.dark-mode {
+  --primary-color: #006400;
+  --bg-color: #121212;
+  --text-color: #f0f0f0;
+  --nav-color: #004d00;
+  --card-bg: #1e1e1e;
+  --card-hover: #2a2a2a;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ============================
+   Navigasi Utama
+============================ */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--primary-color);
+  padding: 0.8em 2em;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Judul / Logo kiri */
+nav h1 {
+  font-size: 1.4em;
+  color: #fff;
+  margin: 0;
+}
+
+/* Menu navigasi kanan */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  margin: 0;
+  padding: 0;
+  margin-left: auto; /* dorong ke kanan */
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #d4ffd4;
+}
+
+/* Tombol mode (ikon dark/light) */
+#modeToggle {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  margin-left: 1.5em;
+  transition: transform 0.3s ease;
+}
+
+#modeToggle:hover {
+  transform: rotate(20deg) scale(1.05);
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+  nav {
+    flex-wrap: wrap;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin: 0.5em 0;
+  }
+
+  #modeToggle {
+    margin-left: 0;
+  }
+}
+
+/* Section */
+section {
+  padding: 2em;
+}
+
+/* Card Layout */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  justify-content: space-between;
+  padding: 0 1em;
+  box-sizing: border-box;
+}
+
+.card {
+  flex: 1 1 calc(33.333% - 1em);
+  background-color: var(--card-bg);
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-color);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background-color: var(--card-hover);
+  box-shadow: 0 6px 16px rgba(0, 100, 0, 0.2);
+}
+
+body.dark-mode .card {
+  border: 1px solid #2e2e2e;
+  box-shadow: 0 4px 12px rgba(0, 255, 0, 0.1);
+}
+
+body.dark-mode .card:hover {
+  box-shadow: 0 6px 16px rgba(0, 255, 0, 0.2);
+}
+
+/* Read More Button */
+.card button {
+  margin-top: 1em;
+  padding: 0.6em 1.2em;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card button:hover {
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 100, 0, 0.3);
+}
+
+body.dark-mode .card button {
+  background-color: #004d00;
+  color: #f0f0f0;
+}
+
+body.dark-mode .card button:hover {
+  background-color: #006600;
+}
+
+/* Footer */
+footer {
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+  padding: 1em;
+}
+
+/* Pengertian Section */
+.pengertian-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2em;
+}
+
+.pengertian-text {
+  flex: 1 1 50%;
+}
+
+.pengertian-image {
+  flex: 1 1 40%;
+  text-align: center;
+}
+
+.pengertian-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 2em;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
+  color: var(--text-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+  color: var(--text-color);
+  float: right;
+  font-size: 1.5em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1.6;
+  margin-top: 1em;
+}
+
+.modal-content img {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 1em auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  object-fit: contain;
+}
+
+/* ============================
+   Anggota Kelompok - Infinite Slide Kanan
+============================ */
+#anggota {
+  padding: 2em;
+  text-align: center;
+  overflow: hidden;
+}
+
+#anggota h2 {
+  margin-bottom: 1em;
+  color: var(--text-color);
+}
+
+/* Pembungkus slider */
+.anggota-slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Track (jalur bergerak) */
+.anggota-track {
+  display: flex;
+  gap: 1em;
+  width: max-content;
+  animation: slideKanan 30s linear infinite;
+}
+
+/* Duplikat otomatis untuk loop mulus */
+.anggota-track::after {
+  content: attr(data-duplicate);
+  display: flex;
+}
+
+/* Animasi ke arah kanan */
+@keyframes slideKanan {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+/* Card anggota */
+#anggota .card {
+  flex: 0 0 160px;
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 1em;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#anggota .card:hover {
+  transform: translateY(-5px);
+  background-color: var(--card-hover);
+}
+
+/* Foto anggota */
+#anggota .card img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 0.5em;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Nama & peran */
+#anggota .card h3 {
+  font-size: 1em;
+  margin: 0.2em 0;
+  color: var(--text-color);
+}
+
+#anggota .card p {
+  font-size: 0.85em;
+  color: var(--text-color);
+}
+
+/* Pause animasi saat hover */
+#anggota:hover .anggota-track {
+  animation-play-state: paused;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  #anggota .card {
+    flex: 0 0 130px;
+  }
+  .anggota-track {
+    animation-duration: 40s;
+  }
+}
+
+
+.btn-layanan {
+  display: inline-block;
+  margin-top: 1.5em;
+  padding: 0.8em 1.6em;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-layanan:hover {
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 100, 0, 0.3);
+}
+
+body.dark-mode .btn-layanan {
+  background-color: #004d00;
+  color: #f0f0f0;
+}
+
+body.dark-mode .btn-layanan:hover {
+  background-color: #006600;
+}
+
+/* Form Kontak */
+#kontak {
+  padding: 2em;
+  text-align: center;
+}
+
+#kontak .card {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  text-align: left;
+}
+
+#contactForm label {
+  font-weight: bold;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 0.8em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+#contactForm button {
+  background-color: #006400;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#contactForm button:hover {
+  background-color: #008000;
+}
+
+/* Ikon Sosial Media */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 1.5em;
+}
+
+.social-icons img {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* Kontak Section */
+.contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2em;
+  padding: 2em;
+  background-color: var(--card-bg);
+}
+
+.contact-info {
+  flex: 1 1 45%;
+  text-align: left;
+}
+
+.contact-info h3 {
+  margin-bottom: 0.5em;
+}
+
+.contact-info p {
+  margin: 0.5em 0;
+  line-height: 1.6;
+}
+
+.contact-form {
+  flex: 1 1 45%;
+  text-align: left;
+}
+
+.contact-form h3 {
+  margin-bottom: 1em;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.contact-form button {
+  background-color: #006400;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #008000;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.social-icons img {
+  width: 36px;
+  height: 36px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    flex-direction: column;
+  }
+  .contact-info, .contact-form {
+    flex: 1 1 100%;
+  }
+}
+
+/* Media Slider Section */
+#media {
+  padding: 2em;
+  text-align: center;
+  position: relative;
+}
+
+.media-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  gap: 1.5em;
+}
+
+.media-card {
+  flex: 0 0 calc(33.333% - 1em);
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 1em;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.media-card img,
+.media-card video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.media-card p {
+  margin-top: 0.8em;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+/* Tombol Slider */
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  z-index: 10;
+  opacity: 0.9;
+}
+
+.slide-btn:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slide-btn.prev {
+  left: 10px;
+}
+
+.slide-btn.next {
+  right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .media-card {
+    flex: 0 0 100%;
+  }
+}
+
+/* tentang */
+/* Tentang Minyak Jelantah Section */
+#tentang {
+  padding: 2em;
+  text-align: center;
+}
+
+#tentang h2 {
+  margin-bottom: 1em;
+  color: var(--text-color);
+}
+
+#tentang .card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  justify-content: center;
+}
+
+#tentang .card {
+  flex: 1 1 calc(33.333% - 1em);
+  background-color: var(--card-bg);
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#tentang .card:hover {
+  transform: translateY(-6px);
+  background-color: var(--card-hover);
+}
+
+#tentang .card h3 {
+  color: var(--text-color);
+  margin-bottom: 0.5em;
+}
+
+#tentang .card p {
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  #tentang .card {
+    flex: 1 1 100%;
+  }
+}
+
+/* costum color */
+/* 🎨 Floating Color Button & Panel */
+#colorPickerFloating {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+
+/* Tombol Bulat */
+#colorButton {
+  width: 56px;
+  height: 56px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 1.6em;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+#colorButton:hover {
+  background-color: var(--primary-color);
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+/* Panel Warna */
+#colorPanel {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--card-bg);
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 1em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  width: 180px;
+  text-align: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#colorPanel.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.9);
+}
+
+#colorPanel h4 {
+  margin-bottom: 0.6em;
+  font-size: 0.9em;
+  color: var(--text-color);
+}
+
+#colorPanel input[type="color"] {
+  width: 100%;
+  height: 36px;
+  margin-bottom: 0.6em;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Tombol di dalam panel */
+.color-actions {
+  display: flex;
+  gap: 0.5em;
+}
+
+#applyColor,
+#resetColor {
+  flex: 1;
+  padding: 0.4em;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#applyColor {
+  background-color: var(--primary-color);
+}
+
+#applyColor:hover {
+  background-color: var(--primary-color);
+  opacity: 0.9;
+}
+
+#resetColor {
+  background-color: #444;
+}
+
+#resetColor:hover {
+  background-color: #666;
+}
+
+body.dark-mode #colorButton {
+  background-color: #004d00;
+}
+
+body.dark-mode #colorPanel {
+  border: 1px solid #2e2e2e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 100%;
+  }
+
+  .pengertian-wrapper {
+    flex-direction: column;
+  }
+
+  .pengertian-text,
+  .pengertian-image {
+    flex: 1 1 100%;
+  }
+}
